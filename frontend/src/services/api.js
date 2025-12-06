@@ -1,9 +1,10 @@
 import axios from 'axios';
 
-const api = axios.create({
-    baseURL: 'http://localhost:3001' // Confira a porta
-});
+const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:3001';
 
+const api = axios.create({
+    baseURL: apiUrl
+});
 // Interceptor: Antes de enviar, coloca o token
 api.interceptors.request.use((config) => {
     const token = localStorage.getItem('token');
